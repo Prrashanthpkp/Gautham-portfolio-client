@@ -116,7 +116,7 @@ function SectionAbout({ data, onNavigate }) {
   );
 }
 
-function DownloadButton({ url }) {
+function DownloadButton({ url, label = "DOWNLOAD" }) {
   const [hovered, setHovered] = useState(false);
   if (!url) return null;
   return (
@@ -147,7 +147,7 @@ function DownloadButton({ url }) {
         style={{ transition: "transform 0.2s", transform: hovered ? "translateY(1px)" : "translateY(0)" }}>
         <path d="M5 1v5M2.5 4L5 6.5 7.5 4M1.5 8.5h7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      DOWNLOAD
+      {label}
     </a>
   );
 }
@@ -239,43 +239,50 @@ function SectionResume({ data }) {
   const vw = useVw();
   const isMobile = vw < 600;
   return (
-    <div style={{ display: "grid", gridTemplateColumns: vw < 1024 ? "1fr" : "1fr 1fr", gap: "2rem" }}>
-      <div>
-        <div style={{ fontFamily: FM, fontSize: "0.55rem", color: NAVY.accent, letterSpacing: "0.18em", marginBottom: "1rem", borderBottom: `0.5px solid ${NAVY.border}`, paddingBottom: "8px" }}>
-          EDUCATION_LOG
+    <div>
+      {data.resumeUrl && (
+        <div style={{ marginBottom: "2rem" }}>
+          <DownloadButton url={data.resumeUrl} label="DOWNLOAD RESUME" />
         </div>
-        {data.education.map((e, i) => (
-          <div key={i} style={{ marginBottom: "1rem", paddingLeft: "0.75rem", borderLeft: `1.5px solid ${i === 0 ? NAVY.accent : NAVY.border}`, animation: `fadeSlideIn 0.35s ease ${i * 0.12}s both` }}>
-            <div style={{ fontFamily: FD, fontSize: "0.9rem", fontWeight: 600, color: NAVY.text }}>{e.title}</div>
-            <div style={{ fontFamily: FM, fontSize: "0.6rem", color: NAVY.textSub, marginTop: "2px" }}>{e.place}</div>
-            {e.date && <div style={{ fontFamily: FM, fontSize: "0.55rem", color: NAVY.accent, marginTop: "2px" }}>{e.date}</div>}
+      )}
+      <div style={{ display: "grid", gridTemplateColumns: vw < 1024 ? "1fr" : "1fr 1fr", gap: "2rem" }}>
+        <div>
+          <div style={{ fontFamily: FM, fontSize: "0.55rem", color: NAVY.accent, letterSpacing: "0.18em", marginBottom: "1rem", borderBottom: `0.5px solid ${NAVY.border}`, paddingBottom: "8px" }}>
+            EDUCATION_LOG
           </div>
-        ))}
-        <div style={{ fontFamily: FM, fontSize: "0.55rem", color: NAVY.accent, letterSpacing: "0.18em", marginBottom: "1rem", marginTop: "1.5rem", borderBottom: `0.5px solid ${NAVY.border}`, paddingBottom: "8px" }}>
-          LANGUAGE_PACK
-        </div>
-        {data.languages.map(([lang, lvl], i) => (
-          <div key={lang} style={{ marginBottom: "10px", animation: `fadeSlideIn 0.35s ease ${0.4 + i * 0.1}s both` }}>
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
-              <span style={{ fontFamily: FM, fontSize: "0.6rem", color: NAVY.textSub }}>{lang}</span>
-              <span style={{ fontFamily: FM, fontSize: "0.55rem", color: NAVY.textMuted }}>{lvl === 55 ? "RECEPTIVE" : "FLUENT"}</span>
+          {data.education.map((e, i) => (
+            <div key={i} style={{ marginBottom: "1rem", paddingLeft: "0.75rem", borderLeft: `1.5px solid ${i === 0 ? NAVY.accent : NAVY.border}`, animation: `fadeSlideIn 0.35s ease ${i * 0.12}s both` }}>
+              <div style={{ fontFamily: FD, fontSize: "0.9rem", fontWeight: 600, color: NAVY.text }}>{e.title}</div>
+              <div style={{ fontFamily: FM, fontSize: "0.6rem", color: NAVY.textSub, marginTop: "2px" }}>{e.place}</div>
+              {e.date && <div style={{ fontFamily: FM, fontSize: "0.55rem", color: NAVY.accent, marginTop: "2px" }}>{e.date}</div>}
             </div>
-            <div style={{ height: "3px", background: NAVY.border }}>
-              <div style={{ height: "100%", width: `${lvl}%`, background: NAVY.accent, opacity: 0.65 }} />
+          ))}
+          <div style={{ fontFamily: FM, fontSize: "0.55rem", color: NAVY.accent, letterSpacing: "0.18em", marginBottom: "1rem", marginTop: "1.5rem", borderBottom: `0.5px solid ${NAVY.border}`, paddingBottom: "8px" }}>
+            LANGUAGE_PACK
+          </div>
+          {data.languages.map(([lang, lvl], i) => (
+            <div key={lang} style={{ marginBottom: "10px", animation: `fadeSlideIn 0.35s ease ${0.4 + i * 0.1}s both` }}>
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
+                <span style={{ fontFamily: FM, fontSize: "0.6rem", color: NAVY.textSub }}>{lang}</span>
+                <span style={{ fontFamily: FM, fontSize: "0.55rem", color: NAVY.textMuted }}>{lvl === 55 ? "RECEPTIVE" : "FLUENT"}</span>
+              </div>
+              <div style={{ height: "3px", background: NAVY.border }}>
+                <div style={{ height: "100%", width: `${lvl}%`, background: NAVY.accent, opacity: 0.65 }} />
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-      <div>
-        <div style={{ fontFamily: FM, fontSize: "0.55rem", color: NAVY.accent, letterSpacing: "0.18em", marginBottom: "1rem", borderBottom: `0.5px solid ${NAVY.border}`, paddingBottom: "8px" }}>
-          PASSIVE_ABILITIES
+          ))}
         </div>
-        {data.softSkills.map((sk, i) => (
-          <div key={sk} style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px", animation: `fadeSlideIn 0.3s ease ${i * 0.1}s both` }}>
-            <div style={{ width: 4, height: 4, background: NAVY.accent, flexShrink: 0 }} />
-            <span style={{ fontFamily: FM, fontSize: "0.65rem", color: NAVY.textSub }}>{sk}</span>
+        <div>
+          <div style={{ fontFamily: FM, fontSize: "0.55rem", color: NAVY.accent, letterSpacing: "0.18em", marginBottom: "1rem", borderBottom: `0.5px solid ${NAVY.border}`, paddingBottom: "8px" }}>
+            PASSIVE_ABILITIES
           </div>
-        ))}
+          {data.softSkills.map((sk, i) => (
+            <div key={sk} style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px", animation: `fadeSlideIn 0.3s ease ${i * 0.1}s both` }}>
+              <div style={{ width: 4, height: 4, background: NAVY.accent, flexShrink: 0 }} />
+              <span style={{ fontFamily: FM, fontSize: "0.65rem", color: NAVY.textSub }}>{sk}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -315,6 +322,15 @@ const SECTION_MAP = {
   contact: SectionContact,
 };
 
+function getYouTubeEmbedUrl(url) {
+  if (!url) return null;
+  const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
+  const longMatch = url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
+  const embedMatch = url.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]+)/);
+  const id = (shortMatch && shortMatch[1]) || (longMatch && longMatch[1]) || (embedMatch && embedMatch[1]);
+  return id ? `https://www.youtube.com/embed/${id}` : null;
+}
+
 function ProjectModal({ item, imgIndex, setImgIndex, onClose, vw }) {
   const prevImg = (e) => { e.stopPropagation(); setImgIndex((p) => (p - 1 + item.images.length) % item.images.length); };
   const nextImg = (e) => { e.stopPropagation(); setImgIndex((p) => (p + 1) % item.images.length); };
@@ -342,11 +358,23 @@ function ProjectModal({ item, imgIndex, setImgIndex, onClose, vw }) {
       >
         {/* VIDEO */}
         {item.video && (
-          <video
-            src={item.video}
-            controls
-            style={{ width: "100%", marginBottom: "1.5rem", background: "#000", maxHeight: "340px" }}
-          />
+          getYouTubeEmbedUrl(item.video) ? (
+            <div style={{ position: "relative", width: "100%", paddingTop: "56.25%", marginBottom: "1.5rem", background: "#000" }}>
+              <iframe
+                src={getYouTubeEmbedUrl(item.video)}
+                title={item.name}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
+              />
+            </div>
+          ) : (
+            <video
+              src={item.video}
+              controls
+              style={{ width: "100%", marginBottom: "1.5rem", background: "#000", maxHeight: "340px" }}
+            />
+          )
         )}
 
         {/* IMAGES */}

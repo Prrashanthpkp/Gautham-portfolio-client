@@ -20,7 +20,7 @@ export const CONTENT = {
     subtitle: "Game Designer",
     body: [
       "Specializing in core mechanics and intuitive UI design — crafting player-centered experiences that are engaging, balanced and cohesive.",
-      "Currently pursuing an MSc in Game Design at Falmouth University. My approach combines creativity with technical understanding, ensuring both the feel and functionality of a game are polished.",
+      "Currently pursuing an MA in Game Design at Falmouth University. My approach combines creativity with technical understanding, ensuring both the feel and functionality of a game are polished.",
       "I design systems that are not only fun and balanced, but also clear and accessible to players.",
     ],
     tags: ["Core Mechanics", "UI Design", "Unity Engine", "Falmouth University", "Chennai, India"],
@@ -136,10 +136,11 @@ export const CONTENT = {
       {
         id: "MCH-007",
         name: "Colourblind",
+        driveUrl: "https://possumspaghetti.itch.io/colourblind",
         period: "2025 – 2026",
         type: "PROJECT",
         tags: ["Unity", "Systems Design", "UI/UX"],
-        video: "/assets/videos/monochrome/Monochrome.mp4",
+        video: "https://youtu.be/xG6w3erzOjo?si=p4jlUpdq2DczbXby",
         images: [],
         role: "System and UI/UX Designer",
         description:
@@ -166,6 +167,7 @@ export const CONTENT = {
   resume: {
     title: "Player Dossier",
     subtitle: "Background & Experience",
+    resumeUrl: "/assets/resume/Gautham-Resume.pdf",
     education: [
       { title: "M.A. Game Design",              place: "Falmouth University",                    date: "2025 — Present" },
       { title: "B.Tech. CSE — Gaming Technology",  place: "SRM Institute of Science & Technology", date: "Completed 2025" },
