@@ -144,7 +144,7 @@ export const CONTENT = {
         images: [],
         role: "System and UI/UX Designer",
         description:
-          "Monochrome is a collaborative project where Gautham served as System and UI/UX Designer. Full description coming soon.",
+          "Colour blind is 3D narrative-based game, playing as a student whose world has faded to black and white under the weight of growing up as a teen. Through collecting the objects in the classroom which are tied to forgotten memories, you slowly bring colours back by uncovering the story with the help of your plushie friends.",
       },
     ],
   },
